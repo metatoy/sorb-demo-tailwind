@@ -13,5 +13,9 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Force IPv4 loopback — sandboxed shells sometimes have Vite bind IPv6-only
+    // ([::1]) while the sorb-juice bridge binds 127.0.0.1, so the two can't
+    // reach each other over "localhost" resolution. Explicit host avoids it.
+    host: '127.0.0.1',
   },
 })
