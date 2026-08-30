@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* sorb tokens — the bridge swaps these live */
+@import './tokens/generated/variables.css';
+/* shadcn semantic vars → Sorb vars (hand-authored mapping layer) */
+@import './tokens/shadcn-map.css';
+/* Sorb tailwind theme (JJ token @theme entries) */
+@import './tokens/generated/tailwind-theme.css';
+/* shadcn Tailwind utility bindings (hand-authored, chains through shadcn-map.css) */
+@import './tokens/shadcn-theme.css';
+
+@custom-variant dark (&:is(.dark *));
+
+* {
+  border-color: var(--color-border, currentColor);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
