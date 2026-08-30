@@ -54,7 +54,7 @@ export function Checkout() {
           <li key={s} className={`flex items-center gap-2 ${i === step ? 'font-semibold text-foreground' : 'text-muted-foreground'}`}>
             <span
               className="flex h-6 w-6 items-center justify-center rounded-full border text-xs"
-              style={i <= step ? { background: 'var(--color-brand)', color: 'var(--color-brand-contrast)', borderColor: 'var(--color-brand)' } : {}}
+              style={i <= step ? { background: '#24345c', color: '#ffffff', borderColor: '#24345c' } : {}}
             >
               {i + 1}
             </span>

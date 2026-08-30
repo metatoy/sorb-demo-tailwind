@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-[var(--badge-radius)] border px-2.5 py-0.5 text-xs font-semibold transition-colors',
+  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors',
   {
     variants: {
       variant: {
@@ -18,9 +18,9 @@ const badgeVariants = cva(
 )
 
 const variantStyle = {
-  default: { background: 'var(--badge-bg-default)', color: 'var(--badge-fg-default)' },
-  new: { background: 'var(--badge-bg-new)', color: 'var(--badge-fg-new)' },
-  sale: { background: 'var(--badge-bg-sale)', color: 'var(--badge-fg-sale)' },
+  default: { background: '#e8632b', color: '#ffffff' },
+  new: { background: '#ffa45c', color: '#182440' },
+  sale: { background: '#c23b2e', color: '#ffffff' },
   outline: {},
 }
 

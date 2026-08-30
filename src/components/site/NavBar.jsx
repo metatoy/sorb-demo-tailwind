@@ -11,7 +11,7 @@ export function NavBar() {
   return (
     <header
       className="sticky top-0 z-40 w-full"
-      style={{ background: 'var(--nav-bg)', color: 'var(--nav-fg)' }}
+      style={{ background: '#24345c', color: '#ffffff' }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to="/" className="text-lg font-bold tracking-tight">
@@ -23,7 +23,7 @@ export function NavBar() {
               key={section.label}
               to={section.href}
               className="transition-colors hover:opacity-80"
-              style={{ color: 'var(--nav-fg-muted)' }}
+              style={{ color: '#96a9d6' }}
             >
               {section.label}
             </Link>
@@ -38,7 +38,7 @@ export function NavBar() {
             {count > 0 && (
               <span
                 className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold"
-                style={{ background: 'var(--color-accent)', color: 'var(--color-accent-contrast)' }}
+                style={{ background: '#e8632b', color: '#ffffff' }}
               >
                 {count}
               </span>
