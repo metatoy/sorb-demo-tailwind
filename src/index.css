@@ -3,12 +3,11 @@
 
 /* sorb tokens — the bridge swaps these live */
 @import './tokens/generated/variables.css';
-/* shadcn semantic vars → Sorb vars (hand-authored mapping layer) */
-@import './tokens/shadcn-map.css';
 /* Sorb tailwind theme (JJ token @theme entries) */
 @import './tokens/generated/tailwind-theme.css';
-/* shadcn Tailwind utility bindings (hand-authored, chains through shadcn-map.css) */
-@import './tokens/shadcn-theme.css';
+/* shadcn semantic-var map + Tailwind utility bindings (generated via
+   sorb/shadcn-theme from @sorb/seed — was two hand-authored files) */
+@import './tokens/generated/shadcn-theme.css';
 
 @custom-variant dark (&:is(.dark *));
 

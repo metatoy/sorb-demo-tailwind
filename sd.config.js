@@ -5,11 +5,13 @@ import {
   SORB_VERSIONS,
   SORB_SET_META,
   SORB_TAILWIND,
+  SORB_SHADCN,
   sorbResolved,
   sorbTokenSet,
   sorbVersions,
   sorbSetMeta,
   sorbTailwind,
+  sorbShadcn,
 } from '@sorb/seed'
 
 // Register Sorb's custom parser + formats before building.
@@ -18,6 +20,10 @@ StyleDictionary.registerFormat({ name: SORB_RESOLVED, format: sorbResolved })
 StyleDictionary.registerFormat({ name: SORB_TOKENSET, format: sorbTokenSet })
 StyleDictionary.registerFormat({ name: SORB_VERSIONS, format: sorbVersions })
 StyleDictionary.registerFormat({ name: SORB_TAILWIND, format: sorbTailwind })
+// Published sorb/shadcn-theme (T1, promoted from this repo's hand-authored
+// shadcn-map.css + shadcn-theme.css — see @sorb/seed CHANGELOG). JJ uses
+// canonical role ids throughout, so roleMap is identity — omit it.
+StyleDictionary.registerFormat({ name: SORB_SHADCN, format: sorbShadcn })
 
 /** @type {import('style-dictionary').Config} */
 export default {
@@ -58,6 +64,14 @@ export default {
       transformGroup: 'css',
       buildPath: 'src/tokens/generated/',
       files: [{ destination: 'tailwind-theme.css', format: SORB_TAILWIND }],
+    },
+    // shadcn/ui theme: :root{} semantic-var map + @theme inline{} Tailwind
+    // utility bindings, one generated artifact (was two hand-authored files —
+    // src/tokens/shadcn-map.css + shadcn-theme.css, now deleted).
+    shadcn: {
+      transformGroup: 'css',
+      buildPath: 'src/tokens/generated/',
+      files: [{ destination: 'shadcn-theme.css', format: SORB_SHADCN }],
     },
   },
 }
