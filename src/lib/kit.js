@@ -18,7 +18,7 @@ export function formatPrice(cents) {
   return (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 
-const assetModules = import.meta.glob('/node_modules/@metatoy/janes-jeans/assets/*.svg', {
+const assetModules = import.meta.glob('/node_modules/@metatoy/janes-jeans/assets/*.{svg,jpg}', {
   eager: true,
   query: '?url',
   import: 'default',
